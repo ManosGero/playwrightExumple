@@ -1,0 +1,11 @@
+{
+  "invalidLogin": {
+    "username": "standard_user",
+    "password": "false_Pass",
+    "expectedError": "Epic sadface: Username and password do not match any user in this service"
+  },
+  "validLogin": {
+    "username": "standard_user",
+    "password": "secret_sauce"
+  }
+}
