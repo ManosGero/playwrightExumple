@@ -18,6 +18,7 @@ test.describe('Login Tests', () => {
     await expect(loginPage.getErrorMessage()).toHaveText(
       logiData.invalidLogin.expectedError
     );
+    await loginPage.getErrorMessageScreenshot('error_message.png');
   });
 
   test('tc_valid_login', async ({ page }) => {
@@ -32,6 +33,8 @@ test.describe('Login Tests', () => {
     await expect(loginPage.getErrorMessage()).toHaveText(
       logiData.emptyLogin.expectedError
     );  
+    await loginPage.getErrorMessageScreenshot('error_message.png');
+
   }); 
 
   test('tc_empty_password', async ({ page }) => {
@@ -48,6 +51,7 @@ test.describe('Login Tests', () => {
     await expect(loginPage.getErrorMessage()).toHaveText(
       logiData.emptyUsername.expectedError
     );  
+    await loginPage.getErrorMessageScreenshot('error_message.png');
   });
 
 });

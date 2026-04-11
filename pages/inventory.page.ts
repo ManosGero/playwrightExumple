@@ -1,6 +1,7 @@
 import {type Page, type Locator, expect} from '@playwright/test';
+import { BasePage } from './base.page';
 
-export class InventoryPage { 
+export class InventoryPage extends BasePage { 
     readonly url: string = 'https://www.saucedemo.com/inventory.html';
     private readonly title: Locator;
 
@@ -32,7 +33,8 @@ export class InventoryPage {
     private readonly removeTestAllTheThingsTShirtRed: Locator
 
 
-    constructor(public page: Page) {
+    constructor(page: Page) {
+        super(page);
         this.title = page.locator('.title');
 
         this.sopingCartLink = page.locator('.shopping_cart_link');

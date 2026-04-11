@@ -1,11 +1,13 @@
-import { type Locator, type Page } from "@playwright/test";
+import { type Locator, type Page } from '@playwright/test';
+import { BasePage } from './base.page';
 
-export class LoginPage {
+export class LoginPage extends BasePage {
     private readonly usernameInput: Locator;
     private readonly passwordInput: Locator;
     private readonly loginButton: Locator;
     private readonly errorMessage: Locator;
-  constructor(public page: Page) {
+  constructor(page: Page) {
+    super(page);
     this.usernameInput = page.locator('[data-test="username"]');
     this.passwordInput = page.locator('[data-test="password"]');
     this.loginButton = page.locator('[data-test="login-button"]');
@@ -23,4 +25,9 @@ export class LoginPage {
   getErrorMessage(): Locator {
     return this.errorMessage;
   }
+
+  getErrorMessageScreenshot(fileName: string): Promise<void> {
+    return this.getElementScreenshot(this.errorMessage, fileName);
+  }
+
 }
