@@ -12,7 +12,7 @@ test.describe('Login Tests', () => {
   
   });
 
-  test('tc_invalid_login', async () => {
+  test('tc_invalid_login', async ({ page }) => {
     await loginPage.login(logiData.invalidLogin.username, logiData.invalidLogin.password);
     await expect(loginPage.getErrorMessage()).toBeVisible();
     await expect(loginPage.getErrorMessage()).toHaveText(
@@ -25,5 +25,30 @@ test.describe('Login Tests', () => {
     const inventoryPage = new InventoryPage(page);
     await expect(page).toHaveURL(inventoryPage.url);
   });
+
+  test('tc_empty_login', async ({ page }) => {
+    await loginPage.login('', '');
+    await expect(loginPage.getErrorMessage()).toBeVisible();
+    await expect(loginPage.getErrorMessage()).toHaveText(
+      logiData.emptyLogin.expectedError
+    );  
+  }); 
+
+  test('tc_empty_password', async ({ page }) => {
+    await loginPage.login(logiData.emptyPassword.username, logiData.emptyPassword.password);
+    await expect(loginPage.getErrorMessage()).toBeVisible();    
+    await expect(loginPage.getErrorMessage()).toHaveText(
+      logiData.emptyPassword.expectedError
+    );  
+  });     
+
+  test('tc_empty_username', async ({ page }) => {
+    await loginPage.login(logiData.emptyUsername.username, logiData.emptyUsername.password);
+    await expect(loginPage.getErrorMessage()).toBeVisible();    
+    await expect(loginPage.getErrorMessage()).toHaveText(
+      logiData.emptyUsername.expectedError
+    );  
+  });
+
 });
 
